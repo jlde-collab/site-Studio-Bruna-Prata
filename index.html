@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth max-w-full overflow-x-clip">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Bruna Prata | Pilates &amp; Fisioterapia • Nova Mutum - MT</title>
+  <meta name="description" content="Studio Bruna Prata Pilates & Fisioterapia em Nova Mutum - MT. Pilates Clínico, Fitness, Acrobático e Especializado em Gestantes. O movimento cura!" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Studio Bruna Prata" />
+  <meta property="og:title" content="Studio Bruna Prata | Pilates &amp; Fisioterapia" />
+  <meta property="og:description" content="Pilates Clínico, Fitness, Acrobático e Gestantes em Nova Mutum - MT. O movimento cura!" />
+  <meta property="og:image" content="logo_completo.jpg" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            studioBg: '#FAF8FC',
+            studioSoft: '#F2ECF8',
+            plum: '#6E4C8E',
+            plumDark: '#4D3266',
+            lavender: '#9B7BB8',
+            warmGold: '#C49A45',
+            studioInk: '#241D2B',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      background-color: #FAF8FC;
+      color: #241D2B;
+      max-width: 100%;
+      width: 100%;
+      overflow-x: clip;
+      touch-action: pan-y;
+      overscroll-behavior-x: none;
+    }
+
+    section[id], footer[id] {
+      scroll-margin-top: 128px;
+    }
+
+    @media (min-width: 1024px) {
+      section[id], footer[id] {
+        scroll-margin-top: 96px;
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .btn-plum {
+      background: linear-gradient(135deg, #8661A8 0%, #6E4C8E 60%, #4D3266 100%);
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px -10px rgba(110, 76, 142, 0.55);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-plum:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(110, 76, 142, 0.72);
+      filter: brightness(1.04);
+    }
+
+    @keyframes breatheRing {
+      0%, 100% {
+        transform: scale(0.98);
+        opacity: 0.45;
+      }
+      50% {
+        transform: scale(1.03);
+        opacity: 0.75;
+      }
+    }
+
+    @keyframes waveDrift {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .breath-pulse {
+      animation: breatheRing 6s ease-in-out infinite;
+    }
+
+    .wave-track {
+      display: flex;
+      width: 200%;
+      animation: waveDrift 24s linear infinite;
+    }
+
+    .studio-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(110, 76, 142, 0.16);
+      box-shadow: 0 14px 36px -18px rgba(77, 50, 102, 0.20);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .studio-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(110, 76, 142, 0.45);
+      box-shadow: 0 22px 44px -16px rgba(110, 76, 142, 0.25);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-plum selection:text-white max-w-full overflow-x-clip">
+
+  <!-- ==================== NAVBAR FIXA ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-xl border-b border-plum/15">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+
+      <!-- Marca Studio Bruna Prata -->
+      <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-plum/30 bg-studioBg flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+          <img src="logo_completo.jpg"
+               alt="Logo Studio Bruna Prata"
+               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+               class="w-full h-full object-cover scale-125" />
+          <span class="hidden font-display font-bold text-lg text-plum">BP</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-lg sm:text-xl text-plumDark leading-none whitespace-nowrap">
+            Bruna <span class="text-plum font-normal italic">Prata</span>
+          </span>
+          <span class="text-[9px] sm:text-[10px] font-semibold tracking-[0.16em] uppercase text-warmGold mt-1 leading-none whitespace-nowrap">
+            Pilates &amp; Fisioterapia
+          </span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-studioInk/80">
+        <a href="#modalidades" class="hover:text-plum transition-colors">Modalidades</a>
+        <a href="#essencia" class="hover:text-plum transition-colors">Sobre a Bruna</a>
+        <a href="#estudio" class="hover:text-plum transition-colors">O Estúdio</a>
+        <a href="#horarios" class="hover:text-plum transition-colors">Horários</a>
+        <a href="#localizacao" class="hover:text-plum transition-colors">Localização</a>
+      </nav>
+
+      <!-- Ações Rápidas -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://www.instagram.com/brunapratafisio/"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Instagram Studio Bruna Prata"
+           title="@brunapratafisio"
+           class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-plum/20 bg-studioBg hover:border-plum hover:text-plum text-plumDark flex items-center justify-center transition-all">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+
+        <a href="https://wa.me/556592047977?text=Ol%C3%A1%2C%20Bruna!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Bruna%20Prata."
+           target="_blank" rel="noopener noreferrer"
+           class="btn-plum px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="calendar-heart" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          <span>Agendar</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Barra de leitura / progresso -->
+    <div class="w-full h-[3px] bg-studioSoft overflow-hidden">
+      <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-lavender via-plum to-warmGold transition-[width] duration-75"></div>
+    </div>
+  </header>
+
+  <!-- ==================== ABAS RÁPIDAS MOBILE ==================== -->
+  <div class="lg:hidden fixed top-16 inset-x-0 z-40 bg-studioBg/95 backdrop-blur-md border-b border-plum/15">
+    <div class="max-w-7xl mx-auto px-3.5 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <a href="#modalidades" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold border border-plum/25 bg-white text-studioInk/80 hover:border-plum hover:text-plum transition-all whitespace-nowrap">
+        Modalidades
+      </a>
+      <a href="#essencia" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold border border-plum/25 bg-white text-studioInk/80 hover:border-plum hover:text-plum transition-all whitespace-nowrap">
+        Bruna Prata
+      </a>
+      <a href="#estudio" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold border border-plum/25 bg-white text-studioInk/80 hover:border-plum hover:text-plum transition-all whitespace-nowrap">
+        Estúdio
+      </a>
+      <a href="#horarios" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold border border-plum/25 bg-white text-studioInk/80 hover:border-plum hover:text-plum transition-all whitespace-nowrap">
+        Horários
+      </a>
+      <a href="#localizacao" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold border border-plum/25 bg-white text-studioInk/80 hover:border-plum hover:text-plum transition-all whitespace-nowrap">
+        Local
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="inicio" class="relative pt-32 pb-16 sm:pt-36 lg:pt-28 lg:pb-24 overflow-x-clip">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="breath-pulse absolute top-24 right-4 sm:right-16 w-48 h-48 sm:w-72 sm:h-72 rounded-full border border-plum/15 bg-studioSoft/50"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Coluna Texto -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-plum/25 text-plum text-xs font-bold shadow-sm mb-6">
+            <span class="w-2 h-2 rounded-full bg-plum"></span>
+            <span>Fisioterapia &amp; Pilates • Nova Mutum - MT</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] text-studioInk mb-4">
+            O movimento <span class="text-plum italic">cura.</span>
+          </h1>
+
+          <p class="font-display italic text-xl sm:text-2xl text-plum/85 mb-5">
+            Cuidado individual, escuta e evolução em cada fase da sua vida.
+          </p>
+
+          <p class="text-sm sm:text-base lg:text-lg text-studioInk/75 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+            No <strong class="text-plumDark font-semibold">Studio Bruna Prata – Pilates &amp; Fisioterapia</strong>, cada atendimento respeita a sua história e o momento do seu corpo — unindo reabilitação, força, equilíbrio e acolhimento.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="https://wa.me/556592047977?text=Ol%C3%A1%2C%20Bruna!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Bruna%20Prata."
+               target="_blank" rel="noopener noreferrer"
+               class="btn-plum w-full sm:w-auto px-8 py-4 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2.5">
+              <i data-lucide="calendar-check" class="w-5 h-5"></i>
+              <span>Agendar pelo WhatsApp</span>
+            </a>
+
+            <a href="#modalidades"
+               class="w-full sm:w-auto px-7 py-4 rounded-full font-bold text-sm sm:text-base text-plumDark bg-white border-2 border-plum/20 hover:border-plum transition-all flex items-center justify-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-plum"></i>
+              <span>Conhecer Modalidades</span>
+            </a>
+          </div>
+
+          <!-- Diferenciais rápidos -->
+          <div class="mt-10 pt-7 border-t border-plum/15 grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-studioSoft text-plum flex items-center justify-center shrink-0">
+                <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-bold text-studioInk/80">Olhar Clínico</span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-studioSoft text-plum flex items-center justify-center shrink-0">
+                <i data-lucide="user-check" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-bold text-studioInk/80">Cuidado Individual</span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-studioSoft text-plum flex items-center justify-center shrink-0">
+                <i data-lucide="baby" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-bold text-studioInk/80">Foco em Gestantes</span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-studioSoft text-plum flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-bold text-studioInk/80">Seg a Sex • 06h–20h</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Visual: Logo animado (logo_com_movimento.mp4) -->
+        <div class="lg:col-span-5">
+          <div class="relative max-w-[340px] mx-auto">
+            <div class="absolute -inset-3 rounded-[2.5rem] bg-gradient-to-tr from-lavender/30 via-studioSoft to-warmGold/20 blur-xl"></div>
+            <div class="relative rounded-[2.25rem] overflow-hidden bg-white p-2.5 border border-plum/25 shadow-2xl">
+              <video id="hero-logo-video"
+                     autoplay muted loop playsinline preload="auto"
+                     poster="logo_completo.jpg"
+                     class="w-full aspect-square object-cover rounded-[1.75rem] bg-white block">
+                <source src="logo_com_movimento.mp4" type="video/mp4" />
+              </video>
+            </div>
+
+            <!-- Selo flutuante -->
+            <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-4 sm:-left-6 bg-white rounded-2xl px-4 py-3 shadow-xl border border-plum/20 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-studioSoft text-plum flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-display font-bold text-base text-plumDark leading-tight">Movimento com propósito</p>
+                <p class="text-[11px] text-studioInk/65">Nova Mutum • MT</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAIXA CONTÍNUA DE MODALIDADES ==================== -->
+  <div aria-hidden="true" class="pointer-events-none relative py-3 bg-studioSoft/80 border-y border-plum/15 overflow-hidden select-none">
+    <div class="wave-track items-center gap-10 text-xs font-bold uppercase tracking-[0.22em] text-plum/75 whitespace-nowrap">
+      <div class="flex items-center gap-8 shrink-0">
+        <span>Pilates Clínico</span>
+        <span>•</span>
+        <span>Pilates Fitness</span>
+        <span>•</span>
+        <span>Pilates Acrobático</span>
+        <span>•</span>
+        <span>Especializado em Gestantes</span>
+        <span>•</span>
+      </div>
+      <div class="flex items-center gap-8 shrink-0">
+        <span>Pilates Clínico</span>
+        <span>•</span>
+        <span>Pilates Fitness</span>
+        <span>•</span>
+        <span>Pilates Acrobático</span>
+        <span>•</span>
+        <span>Especializado em Gestantes</span>
+        <span>•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALIDADES ==================== -->
+  <section id="modalidades" class="py-20 bg-white overflow-x-clip">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.24em] text-plum">Modalidades</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-studioInk mt-2 mb-3">
+          Movimento para <span class="text-plum italic">cada corpo e fase</span>
+        </h2>
+        <p class="text-sm sm:text-base text-studioInk/70">
+          Escolha a modalidade ideal para o seu objetivo e fale direto com o Studio pelo WhatsApp.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Pilates Clínico -->
+        <div class="studio-card rounded-3xl p-6 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-studioSoft text-plum flex items-center justify-center mb-5">
+              <i data-lucide="activity" class="w-6 h-6"></i>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-warmGold block mb-1">Reabilitação &amp; Postura</span>
+            <h3 class="font-display text-2xl font-bold text-studioInk mb-2">Pilates Clínico</h3>
+            <p class="text-sm text-studioInk/70 leading-relaxed mb-6">
+              Indicado para alívio de dores, correção postural, estabilidade articular e recuperação funcional com acompanhamento fisioterapêutico.
+            </p>
+          </div>
+          <a href="https://wa.me/556592047977?text=Ol%C3%A1%2C%20Bruna!%20Gostaria%20de%20saber%20mais%20sobre%20*Pilates%20Cl%C3%ADnico*."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full py-3 px-4 rounded-xl bg-studioSoft hover:bg-plum text-plumDark hover:text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Agendar Avaliação</span>
+          </a>
+        </div>
+
+        <!-- Pilates Fitness -->
+        <div class="studio-card rounded-3xl p-6 flex flex-col justify-between reveal" style="transition-delay: 80ms;">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-studioSoft text-plum flex items-center justify-center mb-5">
+              <i data-lucide="dumbbell" class="w-6 h-6"></i>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-warmGold block mb-1">Força &amp; Condicionamento</span>
+            <h3 class="font-display text-2xl font-bold text-studioInk mb-2">Pilates Fitness</h3>
+            <p class="text-sm text-studioInk/70 leading-relaxed mb-6">
+              Desenvolve força muscular, definição, mobilidade e resistência corporal com evolução segura e orientada.
+            </p>
+          </div>
+          <a href="https://wa.me/556592047977?text=Ol%C3%A1%2C%20Bruna!%20Gostaria%20de%20saber%20mais%20sobre%20*Pilates%20Fitness*."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full py-3 px-4 rounded-xl bg-studioSoft hover:bg-plum text-plumDark hover:text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Consultar Horários</span>
+          </a>
+        </div>
+
+        <!-- Pilates Acrobático -->
+        <div class="studio-card rounded-3xl p-6 flex flex-col justify-between reveal" style="transition-delay: 160ms;">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-studioSoft text-plum flex items-center justify-center mb-5">
+              <i data-lucide="zap" class="w-6 h-6"></i>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-warmGold block mb-1">Controle &amp; Suspensão</span>
+            <h3 class="font-display text-2xl font-bold text-studioInk mb-2">Pilates Acrobático</h3>
+            <p class="text-sm text-studioInk/70 leading-relaxed mb-6">
+              Trabalha equilíbrio, coordenação, força de core e consciência corporal em movimentos dinâmicos e seguros.
+            </p>
+          </div>
+          <a href="https://wa.me/556592047977?text=Ol%C3%A1%2C%20Bruna!%20Gostaria%20de%20conhecer%20o%20*Pilates%20Acrob%C3%A1tico*."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full py-3 px-4 rounded-xl bg-studioSoft hover:bg-plum text-plumDark hover:text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Saber Mais</span>
+          </a>
+        </div>
+
+        <!-- Especializado em Gestantes -->
+        <div class="studio-card rounded-3xl p-6 flex flex-col justify-between reveal" style="transition-delay: 240ms;">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-studioSoft text-plum flex items-center justify-center mb-5">
+              <i data-lucide="heart" class="w-6 h-6"></i>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-warmGold block mb-1">Acolhimento &amp; Mobilidade</span>
+            <h3 class="font-display text-2xl font-bold text-studioInk mb-2">Gestantes</h3>
+            <p class="text-sm text-studioInk/70 leading-relaxed mb-6">
+              Acompanhamento especializado para aliviar sobrecargas, favorecer a respiração e cuidar do corpo durante a gestação.
+            </p>
+          </div>
+          <div class="space-y-2">
+            <a href="https://www.instagram.com/stories/highlights/18012582598536482/"
+               target="_blank" rel="noopener noreferrer"
+               class="w-full py-3 px-4 rounded-xl bg-plum hover:bg-plumDark text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+              <span>Ver Destaque Gestantes</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <a href="https://wa.me/556592047977?text=Ol%C3%A1%2C%20Bruna!%20Gostaria%20de%20atendimento%20*Especializado%20em%20Gestantes*."
+               target="_blank" rel="noopener noreferrer"
+               class="w-full py-2.5 px-4 rounded-xl bg-studioSoft hover:bg-plum/15 text-plumDark font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-plum"></i>
+              <span>Falar no WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== ESSÊNCIA & HISTÓRIA (TEXTO ANTES NO MOBILE) ==================== -->
+  <section id="essencia" class="py-24 bg-studioBg border-t border-plum/10 overflow-x-clip">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-[2.25rem] p-6 sm:p-12 bg-white border border-plum/20 shadow-xl reveal">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+          <!-- Texto de essência e valores (primeiro no mobile, direita no desktop) -->
+          <div class="order-1 lg:order-2 lg:col-span-7">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-plum">
+              <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+              Por trás do Studio
+            </span>
+
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-studioInk mt-2 mb-4 leading-tight">
+              História, escuta e <span class="text-plum italic">movimento com propósito</span>
+            </h2>
+
+            <blockquote class="font-display italic text-xl sm:text-2xl text-plumDark bg-studioSoft/75 border-l-4 border-plum rounded-r-2xl px-5 py-4 mb-5">
+              “O Pilates, para mim, vai muito além do exercício: é sobre conhecer cada corpo, respeitar cada história e acompanhar de perto cada evolução.”
+            </blockquote>
+
+            <div class="space-y-3.5 text-sm sm:text-base text-studioInk/80 leading-relaxed">
+              <p>
+                Sou fisioterapeuta, empresária e alguém que acredita no cuidado individual, na escuta e no poder que o movimento tem de devolver confiança, autonomia e qualidade de vida.
+              </p>
+              <p>
+                Meu propósito é continuar acolhendo, orientando e ajudando cada pessoa a descobrir tudo o que o próprio corpo ainda é capaz de realizar — transformando cuidado e conhecimento em conquistas reais.
+              </p>
+            </div>
+
+            <!-- Valores em destaque -->
+            <div class="mt-6">
+              <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-studioInk/55 mb-2.5">
+                Valores que guiam cada atendimento
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-studioBg border border-plum/20 text-plumDark">Família</span>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-studioBg border border-plum/20 text-plumDark">Fé</span>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-studioBg border border-plum/20 text-plumDark">Honestidade</span>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-studioBg border border-plum/20 text-plumDark">Sinceridade</span>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-studioBg border border-plum/20 text-plumDark">Comprometimento</span>
+              </div>
+            </div>
+
+            <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <a href="https://wa.me/556592047977?text=Ol%C3%A1%2C%20Bruna!%20Gostaria%20de%20agendar%20meu%20hor%C3%A1rio%20no%20Studio%20Bruna%20Prata."
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn-plum px-7 py-4 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Agendar Seu Horário</span>
+              </a>
+
+              <a href="https://www.instagram.com/brunapratafisio/"
+                 target="_blank" rel="noopener noreferrer"
+                 class="px-6 py-4 rounded-full font-bold text-xs sm:text-sm text-plumDark border border-plum/25 bg-studioBg hover:border-plum transition-all flex items-center justify-center gap-2">
+                <span>@brunapratafisio</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Foto da Bruna Prata (segundo no mobile, esquerda no desktop) -->
+          <div class="order-2 lg:order-1 lg:col-span-5">
+            <div class="relative max-w-sm mx-auto">
+              <div aria-hidden="true" class="breath-pulse pointer-events-none absolute -inset-3 rounded-[2.4rem] border border-plum/25 bg-studioSoft/40"></div>
+              <div class="relative rounded-[2rem] overflow-hidden border-2 border-plum/25 shadow-2xl bg-studioSoft">
+                <img src="foto_bruna.jpg"
+                     alt="Bruna Prata no Studio Bruna Prata Pilates & Fisioterapia"
+                     class="w-full h-auto object-cover block" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== O ESTÚDIO (TEXTO ANTES DO VÍDEO NO MOBILE) ==================== -->
+  <section id="estudio" class="py-24 bg-white border-t border-plum/10 overflow-x-clip">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-[2.25rem] p-6 sm:p-12 bg-studioSoft/65 border border-plum/20 shadow-xl reveal">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+          <!-- Texto do espaço (primeiro no mobile, direita no desktop) -->
+          <div class="order-1 lg:order-2 lg:col-span-7">
+            <span class="text-xs font-bold uppercase tracking-[0.24em] text-plum">Ambiente &amp; Estrutura</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-studioInk mt-2 mb-4 leading-tight">
+              Conheça o nosso <span class="text-plum italic">espaço em movimento</span>
+            </h2>
+            <p class="text-sm sm:text-base text-studioInk/75 leading-relaxed mb-6">
+              Um ambiente tranquilo, organizado e preparado para oferecer conforto e segurança desde a recepção até a prática nos aparelhos em Nova Mutum - MT.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mb-8 text-sm text-studioInk/85">
+              <div class="p-4 rounded-2xl bg-white border border-plum/15 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-plum shrink-0"></span>
+                <span>Recepção acolhedora e ambiente calmo</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-plum/15 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-plum shrink-0"></span>
+                <span>Equipamentos de Pilates &amp; estruturas de suspensão</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-plum/15 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-warmGold shrink-0"></span>
+                <span>Acompanhamento com fisioterapeuta</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-plum/15 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-warmGold shrink-0"></span>
+                <span>Prática adaptada ao ritmo de cada aluno</span>
+              </div>
+            </div>
+
+            <a href="https://wa.me/556592047977?text=Ol%C3%A1%2C%20Bruna!%20Gostaria%20de%20agendar%20uma%20visita%20ou%20aula%20experimental%20no%20Studio."
+               target="_blank" rel="noopener noreferrer"
+               class="btn-plum px-8 py-4 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2">
+              <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+              <span>Agendar Visita ou Aula Experimental</span>
+            </a>
+          </div>
+
+          <!-- Player do vídeo do estúdio (segundo no mobile, esquerda no desktop) -->
+          <div class="order-2 lg:order-1 lg:col-span-5">
+            <div class="max-w-[330px] sm:max-w-[350px] mx-auto rounded-3xl overflow-hidden border-2 border-plum/30 bg-studioInk shadow-2xl aspect-[9/16]">
+              <video id="studio-space-video"
+                     controls
+                     playsinline
+                     preload="metadata"
+                     poster="foto_bruna.jpg"
+                     class="w-full h-full object-cover bg-studioInk block">
+                <source src="video_espaço.mp4" type="video/mp4" />
+                <source src="video_espaco.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p id="studio-video-note" class="hidden text-center text-xs text-studioInk/65 mt-3">
+              Verifique se o arquivo <strong>video_espaço.mp4</strong> foi enviado na mesma pasta do site no GitHub.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HORÁRIOS DE ATENDIMENTO ==================== -->
+  <section id="horarios" class="py-24 bg-studioBg border-t border-plum/10 overflow-x-clip">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.24em] text-plum">Grade de Atendimento</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-studioInk mt-2">
+          Horários de <span class="text-plum italic">Atendimento</span>
+        </h2>
+      </div>
+
+      <div class="space-y-5">
+        <div class="studio-card rounded-3xl p-6 sm:p-7">
+          <div class="flex items-center gap-3 mb-2">
+            <i data-lucide="calendar" class="w-5 h-5 text-plum"></i>
+            <h3 class="font-display text-2xl font-bold text-plumDark">Segunda a Sexta</h3>
+          </div>
+          <p class="text-lg sm:text-xl font-bold text-studioInk">
+            Das 06h às 10h e das 13h às 20h
+          </p>
+          <p class="text-sm text-studioInk/65 mt-1">
+            Cuidando do seu movimento, em todas as fases da sua vida.
+          </p>
+        </div>
+
+        <div class="rounded-3xl p-6 sm:p-7 bg-white/80 border border-slate-200">
+          <div class="flex items-center gap-3 mb-2">
+            <i data-lucide="moon" class="w-5 h-5 text-slate-400"></i>
+            <h3 class="font-display text-2xl font-bold text-studioInk/70">Sábados e Domingos</h3>
+          </div>
+          <p class="text-lg font-bold text-studioInk/50">
+            Não atendemos
+          </p>
+        </div>
+
+        <div class="pt-2">
+          <a href="https://wa.me/556592047977?text=Ol%C3%A1!%20Gostaria%20de%20ver%20hor%C3%A1rios%20dispon%C3%ADveis%20no%20Studio%20Bruna%20Prata."
+             target="_blank" rel="noopener noreferrer"
+             class="btn-plum px-8 py-4 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Agendamentos • (65) 9204-7977</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOCALIZAÇÃO & RODAPÉ ==================== -->
+  <footer id="localizacao" class="bg-white border-t border-plum/15 pt-20 pb-12 overflow-x-clip">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center pb-14 border-b border-plum/15">
+
+        <div class="lg:col-span-6">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-12 h-12 rounded-full border border-plum/30 bg-studioBg flex items-center justify-center overflow-hidden shrink-0">
+              <img src="logo_completo.jpg"
+                   alt="Logo Studio Bruna Prata"
+                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                   class="w-full h-full object-cover scale-125" />
+              <span class="hidden font-display font-bold text-lg text-plum">BP</span>
+            </div>
+            <div>
+              <p class="font-display font-bold text-xl text-plumDark leading-none">Studio Bruna Prata</p>
+              <p class="text-xs font-semibold tracking-[0.16em] uppercase text-warmGold mt-1">Pilates &amp; Fisioterapia • O movimento cura!</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-studioInk/75 leading-relaxed mb-6 max-w-lg">
+            Pilates Clínico, Fitness, Acrobático e Especializado em Gestantes em Nova Mutum - MT. Cuidado individualizado com propósito e movimento.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://wa.me/556592047977?text=Ol%C3%A1%2C%20Bruna!%20Gostaria%20de%20agendar%20um%20atendimento%20no%20Studio%20Bruna%20Prata."
+               target="_blank" rel="noopener noreferrer"
+               class="btn-plum px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+              <span>Agendamento WhatsApp</span>
+            </a>
+
+            <a href="https://www.instagram.com/brunapratafisio/"
+               target="_blank" rel="noopener noreferrer"
+               class="px-4 py-2.5 rounded-full bg-studioBg hover:bg-studioSoft border border-plum/20 text-xs font-bold text-plumDark inline-flex items-center gap-1.5 transition-all">
+              <span>@brunapratafisio</span>
+            </a>
+
+            <a href="https://wa.me/556592047977?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Studio%20Bruna%20Prata%20e%20gostaria%20de%20falar%20com%20a%20equipe."
+               target="_blank" rel="noopener noreferrer"
+               class="px-4 py-2.5 rounded-full bg-studioBg hover:bg-studioSoft border border-plum/20 text-xs font-bold text-studioInk inline-flex items-center gap-1.5 transition-all">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-plum"></i>
+              <span>+55 65 9204-7977</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl p-7 bg-studioBg border border-plum/20 flex flex-col justify-between h-full">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-plum flex items-center gap-2 mb-2">
+                <i data-lucide="map-pin" class="w-4 h-4"></i> Localização
+              </span>
+              <p class="font-display text-2xl sm:text-3xl text-studioInk font-bold">
+                Nova Mutum - MT
+              </p>
+              <p class="text-sm text-studioInk/70 mt-1 mb-6">
+                Segunda a Sexta: 06h às 10h e 13h às 20h • Sábados e Domingos: Fechado
+              </p>
+            </div>
+
+            <a href="https://maps.app.goo.gl/AyUNGcxdgTGR6Dva8"
+               target="_blank" rel="noopener noreferrer"
+               class="btn-plum w-full py-3.5 px-5 rounded-2xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+              <i data-lucide="navigation" class="w-4 h-4"></i>
+              <span>Abrir Endereço no Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-studioInk/55">
+        <p>© <span id="current-year">2026</span> Studio Bruna Prata – Pilates &amp; Fisioterapia. Todos os direitos reservados.</p>
+        <p>Nova Mutum - Mato Grosso</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    const heroLogoVideo = document.getElementById('hero-logo-video');
+    function playLogoVideo() {
+      if (!heroLogoVideo) return;
+      heroLogoVideo.muted = true;
+      const p = heroLogoVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+    window.addEventListener('load', playLogoVideo);
+    document.addEventListener('touchstart', playLogoVideo, { once: true, passive: true });
+
+    const studioSpaceVideo = document.getElementById('studio-space-video');
+    const studioVideoNote = document.getElementById('studio-video-note');
+    if (studioSpaceVideo && studioVideoNote) {
+      studioSpaceVideo.addEventListener('error', () => {
+        studioVideoNote.classList.remove('hidden');
+      }, true);
+    }
+
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    const scrollProgressBar = document.getElementById('scroll-progress-bar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || window.pageYOffset;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(Math.max((scrollTop / docHeight) * 100, 0), 100) : 0;
+      if (scrollProgressBar) scrollProgressBar.style.width = `${progress}%`;
+    }, { passive: true });
+  </script>
+</body>
+</html>
